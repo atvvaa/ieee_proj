@@ -1,1 +1,1 @@
-Changed line from 2
+Resolved line
