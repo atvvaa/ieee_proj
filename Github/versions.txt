@@ -1,0 +1,17 @@
+3.49
+--- command: ./ns3 run hello-simulator ---
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+Hello Simulator
+Distributor ID:	Ubuntu
+Description:	Ubuntu 26.04.1 LTS
+Release:	26.04
+Codename:	resolute
+Python 3.14.4
+torch 2.15.0+cpu
+gymnasium 1.4.0
+networkx 3.7
+numpy 2.5.5
+pandas 3.1.1
+matplotlib 3.11.2
+highspy imports OK
