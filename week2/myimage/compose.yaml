@@ -1,0 +1,10 @@
+services:
+    web:
+        image: nginx
+        ports:
+            - "8080:80"
+        volumes:
+            - ./index.html:/usr/share/nginx/html/index.html:ro
+    client:
+        image: busybox
+        command: sh -c "while true; do wget -qO- http://web; sleep 5; done"
