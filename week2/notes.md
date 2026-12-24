@@ -2,7 +2,7 @@
 
 ## Run Hello World
 `sudo docker run hello-world`
-The Docker daemon manages all the images, so when the client requested the docker dameon for hello-world, it first checked the local disks and upon not finding it there, the docker daemon pulled the image from the docker hub. It then created a new container from that image and executed it, and streamed the received output to the Docker client.
+The Docker daemon manages all the images, so when the client requested the docker dameon for hello-world, it first checks the local disks and upon not finding it there, the docker daemon pulls the image from the docker hub. It then creates a new container from that image and executes it, and streams the received output to the Docker client.
 
 ## Run Small Web Server
 `sudo docker run -d --name web -p 8080:80 nginx`
@@ -55,7 +55,7 @@ Docker compose is used to run multi-service setups which require multiple contai
 			command: sh -c "while true; do wget -qO- http://web; sleep 5; done"`
 `EOF`
 `<<'EOF'` means read the command until you encounter an EOF.
-This command creates a compose.yaml file that defines the multi-service (multi-container) application that we are building. The two services in this application are "web" and "client". The web service uses the nginx image, "ports:" corresponds to the `-p` in the -`sudo docker run` command, i.e port 8080 of the host is mapped to port 80 of the container. `volumes:` corresponds to the `-v` in `sudo docker run` command, where index.html on the device is bind-mounted to /usr/share/nginx/html/index.html on the nginx image in read-only (ro). The client service uses the busybox image. `command: ` overrides busybox's default startup command to run the provided command instead. The `while true; do.....done` runs an infinite loop until the container is stopped. `wget` means download the webpage from http://web which is the internal hostname assigned by docker to the web service. `-qO` means the progress bars are silenced and the HTML output is printed directly onto the terminal instead of being put in a file. `sleep 5` means sleep for 5 seconds and then repeat the process. Hence, as long as the client container is running, it will download the contents of the webpage every 5 seconds and output it.
+This command creates a compose.yaml file that defines the multi-service (multi-container) application that we are building. The two services in this application are "web" and "client". The web service uses the nginx image, "ports:" corresponds to the `-p` in the -`sudo docker run` command, i.e port 8080 of the host is mapped to port 80 of the container. `volumes:` corresponds to the `-v` in `sudo docker run` command, where index.html on the device is bind-mounted to /usr/share/nginx/html/index.html on the nginx image in read-only (ro). The client service uses the busybox image. `command: ` overrides busybox's default startup command to run the provided command instead. The `while true; do.....done` runs an infinite loop until the container is stopped. `wget` means download the webpage from http://web which is the internal hostname assigned by docker to the web service. `-qO-` means the progress bars are silenced and the HTML output is printed directly onto the terminal instead of being put in a file. `sleep 5` means sleep for 5 seconds and then repeat the process. Hence, as long as the client container is running, it will download the contents of the webpage every 5 seconds and output it.
 
 ## Starting the Docker Compose
 `sudo docker compose up -d`
